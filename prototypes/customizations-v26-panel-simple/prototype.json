@@ -1,0 +1,31 @@
+{
+  "title": "Customizations",
+  "description": "A simpler V25 status panel. The sections are Needs attention, Plugins, MCP servers, Tools, Skills, Instructions, Agents and Hooks. Skills, Instructions, Agents and Hooks are hidden by default and can be shown from the ... menu. The \"Used in this session\" section, cost display and Show Cost option are removed. Tools lists the built-in and extension tool sets; Copilot's tool set is locked on. A plugin's expand chevron appears only on hover. On/off is saved for the workspace or the user, never one session: switches on the repo's files apply in the workspace; other switches apply everywhere; a row's menu can also turn it off or on in just this workspace (\"On in this workspace\") or go back to the user setting. Tool sets are on or off everywhere only, sharing one state with Manage → Tools: a change in either shows in the other, and partly-on sets read \"3 of 10 tools\". The Triage chat's Slack prompt offers \"Turn On in vscode\". Needs attention rows omit visible status text and place warning/error icons beside Sign In/Show Output. Sections can be reordered by dragging their headers, following VS Code view reordering, with a before/after insertion line. Hover ... menus and header context menus offer Move Up, Move Down and Hide This Section, with keyboard navigation and focus restoration. The order is saved across reloads and hiding/showing sections; Reset Section Order restores the default order without changing visibility.",
+  "status": "draft",
+  "tags": [
+    "vscode",
+    "agents",
+    "customizations",
+    "side-panel",
+    "session",
+    "plugins",
+    "mcp",
+    "connectors",
+    "pared-back",
+    "exploration",
+    "navigation"
+  ],
+  "system": "vscode",
+  "group": "agent-customizations",
+  "variantOf": "customizations-v25-panel-status",
+  "entry": "index.html",
+  "createdBy": {
+    "kind": "agent",
+    "name": "Copilot"
+  },
+  "sourceRefs": [
+    "vscode"
+  ],
+  "createdAt": "2026-11-24T19:59:04.252Z",
+  "updatedAt": "2026-11-24T21:21:00.277Z"
+}

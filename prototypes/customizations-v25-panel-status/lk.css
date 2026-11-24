@@ -81,8 +81,8 @@
 .lk-card.is-error > .codicon { color: var(--vscode-problemsErrorIcon-foreground, var(--vscode-errorForeground)); }
 .lk-status .lk-sec + .lk-sec { margin-top: 10px; }
 .lk-status .lk-head { height: 26px; padding: 0 6px; gap: 6px; }
-.lk-status .lk-head-label { color: var(--vscode-descriptionForeground); font-size: 11px; font-weight: var(--vscode-fontWeight-semiBold, 600); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
-.lk-status .lk-head-meta { color: var(--vscode-descriptionForeground); font-size: 11px; white-space: nowrap; }
+.lk-status .lk-head-label { color: var(--vscode-descriptionForeground); font-size: var(--vscode-fontSize-label1, 12px); font-weight: var(--vscode-fontWeight-semiBold, 600); white-space: nowrap; }
+.lk-status .lk-head-meta { color: var(--vscode-descriptionForeground); font-size: var(--vscode-fontSize-label1, 12px); white-space: nowrap; }
 .lk-status .lk-head > .lk-tw { margin-left: auto; font-size: 14px !important; visibility: hidden; }
 .lk-status .lk-head:is(:hover, :focus-visible) > .lk-tw, .lk-status .lk-head[aria-expanded="false"] > .lk-tw { visibility: visible; }
 .lk-status .lk-row { height: 26px; gap: 8px; padding: 0 6px 0 calc((var(--lk-level, 2) - 2) * 28px + 6px); }
@@ -99,3 +99,15 @@
 .lk-status .lk-note { padding-left: 6px; min-height: 26px; }
 .lk-btn, .lk-foot vsc-button { width: auto !important; }
 .lk-checklist .lk-cost { min-width: 38px; text-align: right; }
+
+/* V25 — Needs attention rows, and the Show More row at the end of a long section */
+.lk-need .lk-sub { display: flex; align-items: center; gap: 4px; }
+.lk-state { display: inline-flex; align-items: center; gap: 3px; }
+.lk-state .codicon { font-size: 12px; }
+.lk-state.is-warn { color: var(--vscode-list-warningForeground, var(--vscode-editorWarning-foreground)); }
+.lk-state.is-error { color: var(--vscode-list-errorForeground, var(--vscode-errorForeground)); }
+.lk-status .lk-need .lk-act { visibility: hidden; }
+.lk-status .lk-need:is(:hover, :focus-within, :focus) .lk-act { visibility: visible; }
+.lk-more-row .lk-label { color: var(--vscode-textLink-foreground); font-size: var(--vscode-fontSize-label1, 12px); }
+.lk-more-row:hover .lk-label { text-decoration: underline; }
+.lk-status .lk-more-row { height: 24px; padding-left: 36px; }

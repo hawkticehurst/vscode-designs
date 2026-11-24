@@ -1,6 +1,6 @@
 {
   "title": "Customizations",
-  "description": "V25 · Panel, status first. Same as V22, but the session's Customizations panel leads with what needs you:\n- a context strip (repo · agent · environment) with a toolbar;\n- sign-in and error notifications with buttons at the top;\n- quiet uppercase section labels;\n- two-line rows (name, then source and state) with an always-visible switch and a More Actions button;\n- a plugin expands to show what it brings.",
+  "description": "V25 · Panel, status first. Same as V22, but the session's Customizations panel is one simple page:\n- a context strip (repo · agent · environment) with Discover, Manage, and a More Actions (...) menu that checks sections on and off (also on a section header's right-click);\n- sentence-case section headers with no \"N of N on\" counts;\n- Needs attention lists sign-ins and errors, each with its Sign In or Show Output button;\n- Skills, Instructions and Agents are separate sections; long ones show five rows and a \"Show N more\" row;\n- two-line rows (name, then source and state) with an always-visible switch and a More Actions button;\n- plugins start collapsed and expand to show what they bring.",
   "status": "draft",
   "tags": [
     "vscode",
@@ -27,5 +27,5 @@
     "vscode"
   ],
   "createdAt": "2026-11-19T20:37:53.485Z",
-  "updatedAt": "2026-11-19T20:39:22.603Z"
+  "updatedAt": "2026-11-24T19:51:10.765Z"
 }

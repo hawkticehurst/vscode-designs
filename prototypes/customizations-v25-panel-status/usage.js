@@ -34,44 +34,26 @@ export const USAGE = {
   "export-skill": [{ file: "AGENTS.md", type: "instructions", uses: "Always loaded", tokens: 1900, cost: 0.04 }],
 };
 
-// The panel's sections, in their default order. Presets pick and order them; the Customize Panel page edits them.
+// The panel's sections, in their order. V25's More Actions (...) menu shows and hides each one.
 export const SECTIONS = [
-  { id: "needs", label: "Needs Attention", desc: "Sign-ins and errors. The chat also asks when the agent needs one." },
-  { id: "activity", label: "Used in This Session", desc: "What the agent loaded and called, with cost and stalls." },
-  { id: "plugins", label: "Plugins", desc: "Plugins and the MCP servers and skills they bring." },
-  { id: "mcp", label: "MCP Servers", desc: "Servers you added yourself, with their session switches." },
-  { id: "more", label: "Skills, Instructions & Agents", desc: "This repo's customizations and your own skills." },
-];
-export const PRESETS = [
-  { id: "minimal", label: "Minimal", sections: ["mcp", "more"] },
-  { id: "default", label: "Default", sections: ["activity", "plugins", "mcp", "more"] },
-  { id: "troubleshoot", label: "Troubleshooting", sections: ["needs", "activity", "mcp", "plugins"] },
-  { id: "everything", label: "Everything", sections: ["needs", "activity", "plugins", "mcp", "more"] },
+  { id: "needs", label: "Needs attention" },
+  { id: "activity", label: "Used in this session" },
+  { id: "plugins", label: "Plugins" },
+  { id: "mcp", label: "MCP servers" },
+  { id: "skills", label: "Skills" },
+  { id: "instructions", label: "Instructions" },
+  { id: "agents", label: "Agents" },
 ];
 
-const KEY = "sprue.v20.panel";
-const fresh = () => ({ preset: "default", order: ["activity", "plugins", "mcp", "more", "needs"], shown: [...PRESETS[1].sections], hoverSwitches: true, cost: true });
+const KEY = "sprue.v25.panel";
+const fresh = () => ({ order: SECTIONS.map((s) => s.id), shown: SECTIONS.map((s) => s.id), hoverSwitches: true, cost: true });
 function load() {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (v && Array.isArray(v.order) && Array.isArray(v.shown) && v.order.length === SECTIONS.length) return { ...fresh(), ...v };
+    if (v && Array.isArray(v.shown)) return { ...fresh(), ...v, order: fresh().order };
   } catch {}
   return fresh();
 }
 export const layout = load();
 export const saveLayout = () => { try { localStorage.setItem(KEY, JSON.stringify(layout)); } catch {} };
-export function applyPreset(id) {
-  const p = PRESETS.find((x) => x.id === id);
-  layout.preset = id;
-  layout.shown = [...p.sections];
-  layout.order = [...p.sections, ...SECTIONS.map((s) => s.id).filter((s) => !p.sections.includes(s))];
-  saveLayout();
-}
-export function resetLayout() { Object.assign(layout, fresh()); saveLayout(); }
-// After a manual edit, the layout keeps a preset's name only while it still matches it.
-export function settlePreset() {
-  const vis = layout.order.filter((s) => layout.shown.includes(s)).join();
-  layout.preset = PRESETS.find((p) => p.sections.join() === vis)?.id || "custom";
-  saveLayout();
-}
 export const money = (n) => (n > 0 ? `$${n.toFixed(2)}` : "");

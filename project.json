@@ -1,6 +1,31 @@
 {
   "name": "VS Code",
+  "designFolders": [
+    {
+      "name": "Customizations",
+      "designs": [
+        "customizations",
+        "customizations-entrypoint",
+        "customizations-in-place",
+        "customizations-provenance",
+        "customizations-rethink",
+        "customizations-updates-2"
+      ]
+    },
+    {
+      "name": "Inbox",
+      "designs": [
+        "inbox-one"
+      ]
+    },
+    {
+      "name": "Settings",
+      "designs": [
+        "settings"
+      ]
+    }
+  ],
   "description": "The VS Code workbench: prototypes and the codified VS Code design system.",
   "createdAt": "2026-10-27T14:31:35.551Z",
-  "updatedAt": "2026-10-27T14:31:35.551Z"
+  "updatedAt": "2026-11-20T20:53:15.204Z"
 }
