@@ -1,0 +1,25 @@
+{
+  "title": "Customizations - Updates",
+  "description": "Focuses the marketplace-management exploration on moving from a quick pick to a dedicated page, removing update-status and policy-specific UI from this variant.",
+  "status": "draft",
+  "tags": [
+    "agents",
+    "customizations",
+    "plugins",
+    "updates",
+    "item-details",
+    "modal",
+    "marketplace"
+  ],
+  "system": "vscode",
+  "group": "agent-customizations",
+  "variantOf": "customizations-updates-2-v6",
+  "entry": "index.html",
+  "createdBy": {
+    "kind": "agent",
+    "name": "Copilot"
+  },
+  "sourceRefs": [],
+  "createdAt": "2026-11-19T22:33:26.417Z",
+  "updatedAt": "2026-11-19T22:35:08.327Z"
+}
