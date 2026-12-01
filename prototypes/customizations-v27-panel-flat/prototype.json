@@ -1,0 +1,31 @@
+{
+  "title": "Customizations",
+  "description": "V26 reduced to one flat list. Needs attention (sign-ins and errors, each with its button) stays on top. Below it, one A–Z list holds plugins, MCP servers and extensions that contribute agent tools (GitHub Pull Requests, Container Tools). Rows don't say their type; the sub-line says where each comes from (Marketplace, User, \"Microsoft extension · 4 tools\"). Skills, Instructions, Agents, Hooks and built-in tool sets are removed, as are section reordering and show/hide. Plugins still expand to what they bring. On/off is saved for the workspace or the user; extension tools share their state with Manage → Tools.",
+  "status": "draft",
+  "tags": [
+    "vscode",
+    "agents",
+    "customizations",
+    "side-panel",
+    "session",
+    "plugins",
+    "mcp",
+    "connectors",
+    "pared-back",
+    "exploration",
+    "navigation"
+  ],
+  "system": "vscode",
+  "group": "agent-customizations",
+  "variantOf": "customizations-v26-panel-simple",
+  "entry": "index.html",
+  "createdBy": {
+    "kind": "agent",
+    "name": "Copilot"
+  },
+  "sourceRefs": [
+    "vscode"
+  ],
+  "createdAt": "2026-11-30T19:00:23.973Z",
+  "updatedAt": "2026-11-30T19:02:57.737Z"
+}
