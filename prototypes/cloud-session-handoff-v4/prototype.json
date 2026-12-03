@@ -1,0 +1,22 @@
+{
+  "title": "Continuity - Cloud and Mobile",
+  "description": "V1's scrolling ready header plus an inline /mobile QR code, also available from an Artifacts menu above the composer.",
+  "status": "draft",
+  "tags": [
+    "agents",
+    "sessions",
+    "cloud",
+    "mobile"
+  ],
+  "system": "vscode",
+  "group": "vscode",
+  "variantOf": "cloud-session-handoff-v3",
+  "entry": "index.html",
+  "createdBy": {
+    "kind": "agent",
+    "name": "Copilot"
+  },
+  "sourceRefs": [],
+  "createdAt": "2026-12-02T21:18:32.994Z",
+  "updatedAt": "2026-12-02T21:18:32.994Z"
+}

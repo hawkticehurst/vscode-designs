@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>New session - Composer prototype</title>
+	<link rel="stylesheet" href="../../systems/vscode/system.css">
+	<script type="module" src="../../systems/vscode/system.js"></script>
+	<style>
+		:root { color-scheme: dark; }
+		* { box-sizing: border-box; }
+		[hidden] { display: none !important; }
+		html, body { min-height: 100%; }
+		body {
+			margin: 0;
+			min-height: 100vh;
+			background: #181919;
+		}
+		.prototype-workbench {
+			display: block;
+			min-height: 100vh;
+			background: var(--vscode-agents-background);
+			color: var(--vscode-foreground);
+			font: var(--vscode-agents-fontSize-body1)/1.5 var(--vscode-font-family);
+		}
+		main {
+			width: min(800px, calc(100% - 48px));
+			margin: 0 auto;
+			padding: 120px 0 96px;
+		}
+		.prompt-area vsc-session-view,
+		.prompt-area vsc-chat-input {
+			display: block;
+			width: 100%;
+		}
+		.prompt-area vsc-session-options,
+		.prompt-area .new-session-quick-chat-header,
+		.prompt-area .chat-input-toolbar {
+			display: none !important;
+		}
+		.prompt-area .chat-input-toolbars {
+			justify-content: flex-end !important;
+		}
+		.prompt-area .chat-execute-toolbar {
+			margin-left: auto;
+		}
+		.prompt-starters { margin-top: 28px; }
+		.starters-label {
+			margin-bottom: 8px;
+			color: var(--vscode-input-placeholderForeground);
+			font-size: var(--vscode-fontSize-label1);
+		}
+		.starter-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+		}
+		.starter-list vsc-button {
+			display: inline-flex;
+			width: auto !important;
+			min-width: 0;
+			padding-inline: 10px;
+			font-weight: 400;
+		}
+		.review { width: 100%; margin-top: 28px; }
+		.review-heading { margin-bottom: 16px; }
+		.eyebrow {
+			margin: 0 0 4px;
+			color: var(--vscode-textLink-foreground);
+			font-size: var(--vscode-fontSize-body2);
+			font-weight: 600;
+			letter-spacing: .03em;
+			text-transform: uppercase;
+		}
+		h1 {
+			margin: 0;
+			font-size: var(--vscode-fontSize-heading2);
+			line-height: 1.35;
+			font-weight: 600;
+		}
+		.settings {
+			overflow: hidden;
+			border: 1px solid var(--vscode-widget-border);
+			border-radius: var(--vscode-cornerRadius-medium);
+			background: color-mix(in srgb, var(--vscode-editor-background) 70%, transparent);
+		}
+		.settings-group + .settings-group { border-top: 1px solid var(--vscode-widget-border); }
+		.group-title {
+			margin: 0;
+			padding: 10px 14px;
+			background: var(--vscode-agentsChatInput-background);
+			font-size: var(--vscode-fontSize-label1);
+			font-weight: 600;
+		}
+		.setting-row {
+			display: grid;
+			grid-template-columns: minmax(140px, 1fr) minmax(190px, 1.2fr) minmax(220px, 1.5fr);
+			gap: 16px;
+			align-items: center;
+			min-height: 54px;
+			padding: 8px 14px;
+		}
+		.setting-row + .setting-row { border-top: 1px solid var(--vscode-widget-border); }
+		.setting-row:hover { background: color-mix(in srgb, var(--vscode-toolbar-hoverBackground) 45%, transparent); }
+		.settings-header {
+			display: grid;
+			grid-template-columns: minmax(140px, 1fr) minmax(190px, 1.2fr) minmax(220px, 1.5fr);
+			gap: 16px;
+			padding: 6px 14px;
+			border-bottom: 1px solid var(--vscode-widget-border);
+			color: var(--vscode-descriptionForeground);
+			font-size: var(--vscode-fontSize-body2);
+		}
+		.setting-label { font-size: var(--vscode-fontSize-label1); }
+		.setting-control {
+			min-width: 0;
+			font-size: var(--vscode-fontSize-label1);
+		}
+		.setting-control :is(button, a, span) {
+			font-size: inherit !important;
+			line-height: 1.4;
+		}
+		.setting-control > vsc-session-picker,
+		.setting-control > vsc-chat-mode-picker,
+		.setting-control > vsc-chat-model-picker {
+			display: inline-flex;
+			max-width: 100%;
+			list-style: none;
+		}
+		.setting-control .sessions-workspace-clear-button { display: none; }
+		.setting-reason {
+			margin: 0;
+			color: var(--vscode-descriptionForeground);
+			font-size: var(--vscode-fontSize-body2);
+		}
+		.suggested-change {
+			border-left: 2px solid var(--vscode-textLink-foreground);
+			background: color-mix(in srgb, var(--vscode-textLink-foreground) 7%, transparent);
+		}
+		.change-label {
+			display: block;
+			margin-bottom: 2px;
+			color: var(--vscode-textLink-foreground);
+			font-weight: 600;
+		}
+		.defaults { margin-top: 12px; }
+		.defaults summary {
+			padding: 7px 10px;
+			border: 1px solid var(--vscode-widget-border);
+			border-radius: var(--vscode-cornerRadius-small);
+			color: var(--vscode-descriptionForeground);
+			font-size: var(--vscode-fontSize-label1);
+			cursor: pointer;
+		}
+		.defaults summary:hover { color: var(--vscode-foreground); }
+		.defaults[open] summary {
+			border-color: var(--vscode-focusBorder);
+			border-radius: var(--vscode-cornerRadius-small) var(--vscode-cornerRadius-small) 0 0;
+		}
+		.defaults .settings {
+			margin-top: 8px;
+		}
+		.review-footer {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			gap: 16px;
+			margin-top: 14px;
+		}
+		.footer-note {
+			color: var(--vscode-descriptionForeground);
+			font-size: var(--vscode-fontSize-body2);
+		}
+		.actions {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			gap: 8px;
+		}
+		.actions vsc-button {
+			display: inline-flex;
+			width: auto !important;
+			min-width: 96px;
+		}
+		.shortcut {
+			margin-top: 8px;
+			text-align: right;
+			color: var(--vscode-descriptionForeground);
+			font-size: var(--vscode-fontSize-body2);
+		}
+		kbd { font: inherit; }
+		.sent {
+			padding: 20px;
+			border: 1px solid var(--vscode-widget-border);
+			border-radius: var(--vscode-cornerRadius-medium);
+			background: color-mix(in srgb, var(--vscode-editor-background) 70%, transparent);
+		}
+		.sent p {
+			margin: 6px 0 18px;
+			color: var(--vscode-descriptionForeground);
+			font-size: var(--vscode-fontSize-label1);
+		}
+		.sent-summary {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 10px;
+			margin: 0 0 18px;
+		}
+		.sent-summary div {
+			padding: 9px 10px;
+			border: 1px solid var(--vscode-widget-border);
+			border-radius: var(--vscode-cornerRadius-small);
+		}
+		.sent-summary dt {
+			color: var(--vscode-descriptionForeground);
+			font-size: var(--vscode-fontSize-body2);
+		}
+		.sent-summary dd { margin: 2px 0 0; }
+		.sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		@media (max-width: 720px) {
+			main {
+				width: calc(100% - 32px);
+				padding-top: 64px;
+			}
+			.setting-row,
+			.settings-header {
+				grid-template-columns: minmax(110px, .8fr) minmax(160px, 1.2fr) minmax(180px, 1.4fr);
+			}
+			.sent-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		}
+		@media (max-width: 480px) {
+			.setting-row { grid-template-columns: 1fr; }
+			.settings-header { display: none; }
+			.review-footer { align-items: stretch; flex-direction: column; }
+			.actions { align-self: flex-end; }
+			.sent-summary { grid-template-columns: 1fr; }
+		}
+		@media (forced-colors: active) {
+			.settings, .setting-row, .sent, .sent-summary div { border-color: CanvasText; }
+		}
+	</style>
+</head>
+<body>
+	<vsc-workbench class="prototype-workbench" window="agents" theme="dark-2026">
+		<main>
+			<section class="prompt-area" id="prompt-area" aria-label="Describe the task">
+				<vsc-session-view variant="new">
+					<vsc-chat-input id="prompt" variant="new-session" workspace="vscode" branch="main" permissions="manual" placeholder="Pitch your idea"></vsc-chat-input>
+				</vsc-session-view>
+				<section class="prompt-starters" id="prompt-starters" aria-label="Prompt starters">
+					<div class="starters-label">Or try an idea</div>
+					<div class="starter-list">
+						<vsc-button secondary data-example="fix">Fix a bug</vsc-button>
+						<vsc-button secondary data-example="explain">Understand some code</vsc-button>
+						<vsc-button secondary data-example="refactor">Plan a larger change</vsc-button>
+						<vsc-button secondary data-example="migration">Run a long migration</vsc-button>
+					</div>
+				</section>
+			</section>
+
+			<section class="review" id="review" aria-label="Recommended setup" hidden>
+				<div class="review-heading">
+					<p class="eyebrow">Recommended setup</p>
+				</div>
+
+				<div class="settings" id="task-settings"></div>
+				<details class="defaults" id="defaults">
+					<summary>Your defaults <span id="defaults-count"></span> &middot; From onboarding</summary>
+					<div class="settings" id="default-settings"></div>
+				</details>
+
+				<div class="review-footer">
+					<div class="actions">
+						<vsc-button secondary id="back">Edit prompt</vsc-button>
+						<vsc-button id="confirm" icon="arrow-up">Send prompt</vsc-button>
+					</div>
+				</div>
+				<div class="shortcut"><kbd>Ctrl+Enter</kbd> to send</div>
+			</section>
+
+			<section class="sent" id="sent" aria-labelledby="sent-title" hidden>
+				<p class="eyebrow">Prompt sent</p>
+				<h1 id="sent-title">Session ready to start</h1>
+				<p>This prototype stops here. It does not start an agent, change files, or send content anywhere.</p>
+				<dl class="sent-summary" id="sent-summary"></dl>
+				<div class="actions">
+					<vsc-button secondary id="revise">Review options</vsc-button>
+					<vsc-button id="restart">New prompt</vsc-button>
+				</div>
+			</section>
+
+			<div class="sr-only" id="status" role="status" aria-live="polite"></div>
+		</main>
+	</vsc-workbench>
+
+	<script>
+		'use strict';
+
+		const promptInput = document.getElementById('prompt');
+		const promptArea = document.getElementById('prompt-area');
+		const promptStarters = document.getElementById('prompt-starters');
+		const review = document.getElementById('review');
+		const taskSettings = document.getElementById('task-settings');
+		const defaultSettings = document.getElementById('default-settings');
+		const defaults = document.getElementById('defaults');
+		const sent = document.getElementById('sent');
+		const status = document.getElementById('status');
+
+		let phase = 'input';
+		let recommendations = [];
+
+		const examplePrompts = {
+			fix: 'Fix the keyboard focus bug in the settings editor and add a regression test.',
+			explain: 'Explain how the composer restores a previous session. Do not change any files.',
+			refactor: 'Plan a refactor of the session composer across the workbench. Think through the architecture and trade-offs before making changes.',
+			migration: 'Migrate the session storage schema across the workbench and run the full integration suite overnight. Keep my ongoing work safe while this runs.'
+		};
+
+		const fields = [
+			{ id: 'workspace', label: 'Workspace', component: 'session', kind: 'workspace', section: 'What to work on' },
+			{ id: 'environment', label: 'Environment', component: 'session', kind: 'environment', defaultValue: 'local' },
+			{ id: 'isolation', label: 'Isolation', component: 'session', kind: 'isolation', defaultValue: 'branch' },
+			{ id: 'branch', label: 'Base branch', component: 'session', kind: 'branch', defaultValue: 'main' },
+			{ id: 'mode', label: 'Mode & permissions', component: 'mode', section: 'How to work', defaultValue: 'interactive', defaultPermissions: 'manual' },
+			{ id: 'agent', label: 'Agent', component: 'session', kind: 'harness', defaultValue: 'copilot' },
+			{ id: 'model', label: 'Model & effort', component: 'model', defaultModel: 'copilot-fusion', defaultEffort: 'Standard' }
+		];
+
+		const modelByAgent = {
+			copilot: { id: 'copilot-fusion', name: 'Copilot Fusion', effort: 'Standard' },
+			claude: { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', effort: 'High' },
+			codex: { id: 'gpt-5-3-codex', name: 'GPT-5.3-Codex', effort: 'Medium' }
+		};
+
+		const valueLabels = {
+			local: 'This Computer',
+			cloud: 'Cloud',
+			branch: 'Branch',
+			worktree: 'New Worktree',
+			main: 'main',
+			interactive: 'Interactive',
+			plan: 'Plan',
+			autopilot: 'Autopilot',
+			manual: 'Manual',
+			assisted: 'Assisted',
+			'allow-all': 'Allow all',
+			copilot: 'Copilot',
+			claude: 'Claude',
+			codex: 'Codex'
+		};
+
+		function promptValue() {
+			return promptInput.querySelector('[contenteditable="plaintext-only"]')?.textContent ||
+				promptInput.getAttribute('value') ||
+				'';
+		}
+
+		function setPromptValue(value) {
+			promptInput.setAttribute('value', value);
+			promptInput._value = value;
+		}
+
+		function focusPrompt() {
+			requestAnimationFrame(() => promptInput.querySelector('[contenteditable="plaintext-only"]')?.focus());
+		}
+
+		function inferSettings(text) {
+			const readOnly = /\b(explain|understand|summarize|review|read.only)\b|\bdo not (change|edit|modify)\b/i.test(text);
+			const planning = /\b(plan|architecture|trade-offs|think through)\b/i.test(text);
+			const complex = planning || /\b(refactor|migration|across|redesign)\b/i.test(text);
+			const risky = /\b(migrat\w*|schema|refactor|delete|rewrite)\b/i.test(text);
+			const longRunning = /\b(overnight|long.running|full integration suite|several hours)\b/i.test(text);
+			const cloud = /\b(in (the )?cloud|on (the )?cloud|cloud environment)\b/i.test(text);
+			const local = /\b(local|this computer)\b/i.test(text);
+			const currentFolder = /\b(current folder|existing worktree|in.place)\b/i.test(text);
+			const docs = /\bvscode-docs\b/i.test(text);
+			const agent = /\bclaude\b/i.test(text) ? 'claude' : /\bcodex\b/i.test(text) ? 'codex' : 'copilot';
+			const model = modelByAgent[agent];
+			const environment = cloud || (longRunning && !local) ? 'cloud' : 'local';
+
+			return [
+				{ value: docs ? 'vscode-docs' : 'vscode', label: docs ? 'vscode-docs' : 'vscode', reason: docs ? 'Repository named in the prompt' : 'Your open workspace' },
+				{ value: environment, label: valueLabels[environment], reason: cloud ? 'Cloud requested in the prompt' : longRunning && !local ? 'A long-running task can continue without tying up your computer' : 'Use your local checkout' },
+				{ value: readOnly || currentFolder ? 'branch' : 'worktree', label: readOnly || currentFolder ? 'Branch' : 'New Worktree', reason: readOnly ? 'No edits requested' : currentFolder ? 'The existing checkout was requested' : risky ? 'Broad edits stay isolated from ongoing work' : 'Keep your working tree clean' },
+				{ value: 'main', label: 'main', reason: 'Use the workspace default branch' },
+				{ value: planning ? 'plan' : 'interactive', permissions: 'manual', environment, reason: planning ? 'Agree on an approach first' : readOnly ? 'Explore together with manual approval' : 'Iterate on the change with manual approval' },
+				{ value: agent, label: valueLabels[agent], reason: agent === 'copilot' ? 'Use your preferred agent' : 'The agent was named in the prompt' },
+				{ value: model.id, name: model.name, harness: agent, effort: complex ? 'High' : model.effort, reason: agent === 'copilot' ? 'Use the adaptive model for this task' : 'Match the requested agent' }
+			];
+		}
+
+		function displayValue(field, recommendation) {
+			if (field.component === 'mode') {
+				return `${valueLabels[recommendation.value]} / ${valueLabels[recommendation.permissions]}`;
+			}
+			if (field.component === 'model') {
+				return `${recommendation.name} / ${recommendation.effort}`;
+			}
+			return recommendation.label || valueLabels[recommendation.value] || recommendation.value;
+		}
+
+		function renderSettings() {
+			taskSettings.replaceChildren();
+			defaultSettings.replaceChildren();
+			defaults.open = false;
+			let section;
+
+			function addHeader(container, valueLabel) {
+				const header = document.createElement('div');
+				header.className = 'settings-header';
+				['Setting', valueLabel, 'Why'].forEach(text => {
+					const cell = document.createElement('span');
+					cell.textContent = text;
+					header.append(cell);
+				});
+				container.append(header);
+			}
+
+			addHeader(taskSettings, 'Suggested value');
+			addHeader(defaultSettings, 'Default value');
+
+			function getGroup(container, title) {
+				let group = container.querySelector(`[data-section="${title}"]`);
+				if (group) {
+					return group;
+				}
+				group = document.createElement('section');
+				group.className = 'settings-group';
+				group.dataset.section = title;
+
+				const heading = document.createElement('h2');
+				heading.className = 'group-title';
+				heading.textContent = title;
+				group.append(heading);
+				container.append(group);
+				return group;
+			}
+
+			function refreshSections() {
+				[taskSettings, defaultSettings].forEach(container => {
+					container.querySelectorAll('.settings-group').forEach(group => {
+						if (!group.querySelector('.setting-row')) {
+							group.remove();
+						}
+					});
+				});
+				const count = defaultSettings.querySelectorAll('.setting-row').length;
+				document.getElementById('defaults-count').textContent = '(' + count + ')';
+				defaults.hidden = count === 0;
+			}
+
+			function isDefault(field, recommendation) {
+				if (field.component === 'mode') {
+					return recommendation.value === field.defaultValue && recommendation.permissions === field.defaultPermissions;
+				}
+				if (field.component === 'model') {
+					return recommendation.value === field.defaultModel && recommendation.effort === field.defaultEffort;
+				}
+				return Boolean(field.defaultValue) && recommendation.value === field.defaultValue;
+			}
+
+			function hasOnboardingDefault(field) {
+				return Boolean(field.defaultValue || field.defaultModel);
+			}
+
+			fields.forEach((field, index) => {
+				section = field.section || section;
+
+				const recommendation = recommendations[index];
+				const row = document.createElement('div');
+				row.className = 'setting-row';
+				row.dataset.order = index;
+				row.dataset.section = section;
+
+				const label = document.createElement('div');
+				label.className = 'setting-label';
+				label.textContent = field.label;
+
+				const control = document.createElement('div');
+				control.className = 'setting-control';
+
+				const reason = document.createElement('p');
+				reason.className = 'setting-reason';
+				const startsInDefaultArea = isDefault(field, recommendation);
+				function updateReason(useDefaultArea) {
+					row.classList.toggle('suggested-change', !useDefaultArea && hasOnboardingDefault(field));
+					reason.replaceChildren();
+					if (!useDefaultArea && hasOnboardingDefault(field)) {
+						const changeLabel = document.createElement('span');
+						changeLabel.className = 'change-label';
+						changeLabel.textContent = 'Suggested change';
+						reason.append(changeLabel);
+					}
+					reason.append(document.createTextNode(useDefaultArea ? 'Set during onboarding' : recommendation.reason));
+				}
+				updateReason(startsInDefaultArea);
+
+				function updatePlacement(focusTarget) {
+					const useDefaultArea = isDefault(field, recommendation);
+					const destination = getGroup(useDefaultArea ? defaultSettings : taskSettings, row.dataset.section);
+					const nextRow = Array.from(destination.querySelectorAll('.setting-row'))
+						.find(candidate => Number(candidate.dataset.order) > index);
+					destination.insertBefore(row, nextRow || null);
+					if (useDefaultArea) {
+						defaults.open = true;
+					}
+					recommendation.reason = useDefaultArea ? recommendation.reason : 'Changed during review';
+					updateReason(useDefaultArea);
+					refreshSections();
+					requestAnimationFrame(() => focusTarget?.focus());
+					status.textContent = field.label + ' changed to ' + displayValue(field, recommendation) + '.';
+				}
+
+				let picker;
+				if (field.component === 'session') {
+					picker = document.createElement('vsc-session-picker');
+					picker.id = field.id;
+					picker.setAttribute('kind', field.kind);
+					picker.setAttribute('value', recommendation.value);
+					if (field.kind === 'workspace' && recommendation.value === 'vscode-docs') {
+						picker.setAttribute('label', recommendation.label);
+						picker.setAttribute('icon', 'folder');
+					}
+					picker.addEventListener('change', event => {
+						if (event.target !== picker) {
+							return;
+						}
+						recommendation.value = event.detail.value;
+						recommendation.label = event.detail.option.label;
+						recommendation.reason = 'Changed during review';
+						if (field.id === 'agent') {
+							const nextModel = modelByAgent[recommendation.value];
+							Object.assign(recommendations[6], {
+								value: nextModel.id,
+								name: nextModel.name,
+								harness: recommendation.value,
+								effort: nextModel.effort,
+								reason: 'Changed to match the selected agent'
+							});
+							renderSettings();
+							return;
+						}
+						updatePlacement(picker.querySelector('[role="button"]'));
+					});
+				} else if (field.component === 'mode') {
+					picker = document.createElement('vsc-chat-mode-picker');
+					picker.id = field.id;
+					picker.setAttribute('mode', recommendation.value);
+					picker.setAttribute('permissions', recommendation.permissions);
+					picker.setAttribute('environment', recommendation.environment);
+					picker.addEventListener('change', event => {
+						if (event.target !== picker) {
+							return;
+						}
+						recommendation.value = event.detail.mode;
+						recommendation.permissions = event.detail.permissions;
+						recommendation.reason = 'Changed during review';
+						updatePlacement(picker.querySelector('[role="button"]'));
+					});
+				} else {
+					picker = document.createElement('vsc-chat-model-picker');
+					picker.id = field.id;
+					picker.setAttribute('model', recommendation.value);
+					picker.setAttribute('harness', recommendation.harness);
+					picker._config = { effort: recommendation.effort };
+					picker.addEventListener('change', event => {
+						if (event.target !== picker) {
+							return;
+						}
+						recommendation.value = event.detail.model;
+						recommendation.name = event.detail.name;
+						recommendation.effort = event.detail.config.effort || picker.current?.effort?.value || recommendation.effort;
+						recommendation.reason = 'Changed during review';
+						updatePlacement(picker.querySelector('[role="button"]'));
+					});
+					picker.addEventListener('configure', event => {
+						if (event.target !== picker || !event.detail.effort) {
+							return;
+						}
+						recommendation.effort = event.detail.effort;
+						recommendation.reason = 'Changed during review';
+						updatePlacement(picker.querySelector('[role="button"]'));
+					});
+				}
+
+				control.append(picker);
+				row.append(label, control, reason);
+				const useDefaultArea = startsInDefaultArea;
+				getGroup(useDefaultArea ? defaultSettings : taskSettings, section).append(row);
+			});
+			refreshSections();
+		}
+
+		function showReview() {
+			const prompt = promptValue().trim();
+			if (!prompt || phase !== 'input') {
+				return;
+			}
+
+			recommendations = inferSettings(prompt);
+			renderSettings();
+			phase = 'review';
+			promptArea.hidden = false;
+			promptStarters.hidden = true;
+			review.hidden = false;
+			sent.hidden = true;
+			status.textContent = 'Recommended options ready to review.';
+			requestAnimationFrame(() => document.getElementById('workspace').querySelector('[role="button"]')?.focus());
+		}
+
+		function returnToInput() {
+			phase = 'input';
+			review.hidden = true;
+			sent.hidden = true;
+			promptArea.hidden = false;
+			promptStarters.hidden = false;
+			focusPrompt();
+		}
+
+		function confirmPrompt() {
+			if (phase !== 'review') {
+				return;
+			}
+
+			phase = 'sent';
+			promptArea.hidden = true;
+			review.hidden = true;
+			sent.hidden = false;
+
+			const summary = document.getElementById('sent-summary');
+			summary.replaceChildren();
+			fields.forEach((field, index) => {
+				const entry = document.createElement('div');
+				const term = document.createElement('dt');
+				term.textContent = field.label;
+				const description = document.createElement('dd');
+				description.textContent = displayValue(field, recommendations[index]);
+				entry.append(term, description);
+				summary.append(entry);
+			});
+
+			status.textContent = 'Prompt and options confirmed locally. No agent was started.';
+			requestAnimationFrame(() => document.getElementById('restart').focus());
+		}
+
+		promptInput.addEventListener('keydown', event => {
+			if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && phase === 'input') {
+				event.preventDefault();
+				showReview();
+			}
+		});
+
+		promptInput.addEventListener('click', event => {
+			if (event.target.closest('vsc-chat-submit')) {
+				showReview();
+			}
+		});
+
+		document.getElementById('back').addEventListener('click', returnToInput);
+		document.getElementById('confirm').addEventListener('click', confirmPrompt);
+		document.getElementById('revise').addEventListener('click', () => {
+			phase = 'review';
+			sent.hidden = true;
+			promptArea.hidden = false;
+			promptStarters.hidden = true;
+			review.hidden = false;
+			requestAnimationFrame(() => document.getElementById('workspace').querySelector('[role="button"]')?.focus());
+		});
+		document.getElementById('restart').addEventListener('click', () => {
+			setPromptValue('');
+			returnToInput();
+		});
+		document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+			setPromptValue(examplePrompts[button.dataset.example]);
+			focusPrompt();
+		}));
+
+		document.addEventListener('keydown', event => {
+			if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && phase === 'review') {
+				event.preventDefault();
+				confirmPrompt();
+			} else if (event.key === 'Escape' && phase === 'review') {
+				event.preventDefault();
+				returnToInput();
+			}
+		});
+	</script>
+</body>
+</html>

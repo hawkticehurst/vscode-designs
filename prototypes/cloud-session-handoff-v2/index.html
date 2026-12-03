@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud session · Web and mobile</title>
+  <link rel="stylesheet" href="../../systems/vscode/system.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="../../systems/vscode/system.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<vsc-workbench id="workbench" theme="dark-2026" window="agents" class="nostatusbar">
+  <header class="window-header">
+    <vsc-toolbar label="Window">
+      <vsc-action id="toggle-sidebar" icon="layout-sidebar-left" label="Toggle sessions sidebar"></vsc-action>
+    </vsc-toolbar>
+    <div class="command-center"><vsc-icon name="comment-discussion" aria-hidden="true"></vsc-icon><span id="command-label">No workspace [Respond with hello]</span></div>
+    <vsc-toolbar label="Layout">
+      <vsc-action id="toggle-files" icon="layout-sidebar-right" label="Toggle files"></vsc-action>
+    </vsc-toolbar>
+  </header>
+  <div class="window-body">
+    <aside class="sessions-sidebar" aria-label="Sessions">
+      <button class="nav-row" id="new-session"><vsc-icon name="add"></vsc-icon><span>New Session</span><span class="shortcut">Ctrl N</span></button>
+      <div class="sidebar-heading"><span>Sessions</span><vsc-icon name="list-filter"></vsc-icon></div>
+      <div class="workspace-heading chats-heading"><vsc-icon name="comment-discussion"></vsc-icon><span>Chats</span></div>
+      <button class="nav-row chat-list-row" data-chat-title="Plugin update support">
+        <span class="unread-dot"></span><span class="chat-list-title">Plugin update support</span><span class="source-badge">GitHub</span>
+      </button>
+      <button class="nav-row chat-list-row" data-chat-title="Account and organization scope">
+        <span class="unread-dot"></span><span class="chat-list-title">Account and organization scope</span><span class="source-badge">GitHub</span>
+      </button>
+      <div class="session-row selected" id="cloud-row">
+        <button class="session-select" id="select-cloud"><span class="session-dot"></span><span class="chat-list-title" id="sidebar-title">Respond with hello</span></button>
+        <button class="icon-button row-more" id="sidebar-more" aria-label="Chat actions" aria-haspopup="menu" aria-expanded="false"><vsc-icon name="ellipsis"></vsc-icon></button>
+      </div>
+      <div class="workspace-heading local-heading"><vsc-icon name="chevron-down"></vsc-icon><vsc-icon name="folder"></vsc-icon><span>vscode</span></div>
+      <button class="nav-row local-session" data-local="Strategy"><span class="unread-dot"></span><span>Strategy</span></button>
+      <button class="nav-row local-session" data-local="Blue Ocean workshop"><span class="session-dot"></span><span>Blue Ocean workshop</span></button>
+      <button class="nav-row local-session" data-local="Connector tip visibility"><vsc-icon name="git-branch"></vsc-icon><span>Connector tip visibility</span></button>
+      <button class="nav-row local-session nested" data-local="Refine upgrade banner"><span class="session-dot"></span><span>Refine upgrade banner</span></button>
+      <button class="nav-row local-session nested" data-local="Figma connector vs plugin"><span class="session-dot"></span><span>Figma connector vs plugin</span></button>
+      <button class="nav-row local-session nested" data-local="Dynamic connector tip list"><span class="session-dot"></span><span>Dynamic connector tip list</span></button>
+      <div class="sidebar-footer"><vsc-icon name="github"></vsc-icon><span>GitHub Copilot</span><span class="prototype-label">Prototype</span></div>
+    </aside>
+    <main class="session-panel">
+      <section id="active-session" class="active-session" aria-label="Active session">
+        <header class="session-header">
+          <div class="session-name"><span class="session-dot header-dot" aria-hidden="true"></span><span id="session-title">Respond with hello</span></div>
+          <vsc-toolbar label="Session actions"><vsc-action id="session-more" icon="ellipsis" label="More session actions" menu></vsc-action></vsc-toolbar>
+        </header>
+        <div id="ready-header" class="ready-header" role="status">
+          <vsc-icon name="cloud"></vsc-icon>
+          <span>Cloud session is ready. Also available on <a class="web-link" href="https://github.com/copilot/agents" target="_blank" rel="noopener noreferrer">web</a> and <button class="text-link" data-mobile>mobile</button>.</span>
+        </div>
+        <div class="transcript-scroll">
+          <vsc-chat-view class="transcript" id="transcript">
+            <vsc-chat-request>Respond with hello and help me plan a small welcome page for a project. I'd like a friendly introduction, a short overview of what the project does, and a few clear next steps for someone visiting for the first time. Please suggest a simple structure, explain how to keep it accessible on desktop and mobile, and outline how I could test it before sharing it with the team.</vsc-chat-request>
+            <vsc-chat-response summary="Completed 3 steps in 44s">
+              <vsc-chat-markdown>
+                <p>Hello! Here's a practical starting point for a welcome page that helps people understand the project and find their next step without getting overwhelmed.</p>
+                <p>Start with a short heading that explains the purpose of the project in plain language. Follow it with one or two sentences describing who it's for and what someone can accomplish with it.</p>
+                <p>Add a prominent primary action for the most common task, such as getting started or opening the project. Give the button a specific label so visitors know what will happen when they select it.</p>
+                <p>Below the introduction, include a brief overview of the main capabilities. A small group of sections or cards can make the information easy to scan, provided each one has a clear heading and a concise description.</p>
+                <p>For first-time visitors, show a few next steps in a sensible order. For example, they might read the overview, follow a setup guide, and try a small example. Link each step to the relevant resource.</p>
+                <p>Keep the layout flexible across screen sizes. On a wide screen, related content can sit side by side; on a smaller screen, stack it in the same reading order and leave enough space around interactive controls.</p>
+                <p>Use semantic headings, descriptive links, and buttons for actions. Make sure everything works with a keyboard, focus is visible, and the text and controls have sufficient contrast in both light and dark themes.</p>
+                <p>Test the page with realistic content rather than placeholders. Check that long headings wrap naturally, links remain understandable out of context, and the layout still works when text is enlarged.</p>
+                <p>Before sharing it, walk through the primary action on desktop and mobile. Ask a teammate who hasn't seen the project to describe what the page is for and where they would go next.</p>
+                <p>Use that feedback to refine the wording and remove anything that doesn't help visitors make progress. Once the structure feels clear, you can add visual polish without changing the underlying flow.</p>
+              </vsc-chat-markdown>
+            </vsc-chat-response>
+          </vsc-chat-view>
+        </div>
+        <div class="composer-wrap"><vsc-session-view><vsc-chat-input id="session-composer" variant="session" environment="cloud" placeholder="Chat with Copilot Cloud" context-usage="1"></vsc-chat-input></vsc-session-view></div>
+      </section>
+      <section id="new-session-view" class="new-session-view" hidden aria-label="New session">
+        <div class="new-session-center">
+          <vsc-icon name="copilot" class="welcome-icon"></vsc-icon>
+          <h1>What would you like to build?</h1>
+          <vsc-session-view variant="new"><vsc-chat-input id="new-composer" variant="new-session" environment="cloud" placeholder="Describe a task to start a cloud session" value="Respond with hello"></vsc-chat-input></vsc-session-view>
+          <div class="start-row"><span id="start-hint">Run in the cloud. Continue from any device.</span><vsc-button id="start-cloud" icon="cloud">Start cloud session</vsc-button></div>
+        </div>
+      </section>
+    </main>
+    <aside class="files-panel" aria-label="Files">
+      <div class="files-heading"><vsc-icon name="files"></vsc-icon><span>Files</span></div>
+      <vsc-sidebar>
+        <vsc-tree label="vscode files">
+          <vsc-tree-item kind="folder" label="vscode" expanded></vsc-tree-item>
+          <vsc-tree-item kind="folder" label=".agents" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label=".github" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label=".vscode" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label="build" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label="cli" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label="extensions" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label="resources" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label="scripts" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label="src" level="1"></vsc-tree-item>
+          <vsc-tree-item kind="folder" label="test" level="1"></vsc-tree-item>
+          <vsc-tree-item label=".editorconfig" level="1"></vsc-tree-item>
+          <vsc-tree-item label=".gitignore" level="1"></vsc-tree-item>
+          <vsc-tree-item label="AGENTS.md" level="1"></vsc-tree-item>
+          <vsc-tree-item label="CONTRIBUTING.md" level="1"></vsc-tree-item>
+          <vsc-tree-item label="LICENSE.txt" level="1"></vsc-tree-item>
+          <vsc-tree-item label="package.json" level="1"></vsc-tree-item>
+          <vsc-tree-item label="README.md" level="1"></vsc-tree-item>
+        </vsc-tree>
+      </vsc-sidebar>
+    </aside>
+  </div>
+  <div id="menu-layer"></div>
+  <template id="mobile-template">
+    <vsc-dialog class="mobile-dialog" message="Open on mobile" buttons="">
+      <div class="mobile-content">
+        <p id="mobile-description">Scan with your phone or tablet to open this session in vscode.dev.</p>
+        <div class="qr-surface"><img src="mobile-qr.svg" width="240" height="240" alt="QR code linking to vscode.dev"></div>
+      </div>
+    </vsc-dialog>
+  </template>
+  <vsc-notification-toasts id="notifications"></vsc-notification-toasts>
+  <div id="announcements" class="sr-only" aria-live="polite"></div>
+</vsc-workbench>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "title": "Continuity - Cloud and Mobile",
+  "description": "No ready header; type /mobile in a cloud session to show a QR code inline.",
+  "status": "draft",
+  "tags": [
+    "agents",
+    "sessions",
+    "cloud",
+    "mobile"
+  ],
+  "system": "vscode",
+  "group": "vscode",
+  "variantOf": "cloud-session-handoff-v2",
+  "entry": "index.html",
+  "createdBy": {
+    "kind": "agent",
+    "name": "Copilot"
+  },
+  "sourceRefs": [],
+  "createdAt": "2026-12-01T23:03:45.591Z",
+  "updatedAt": "2026-12-01T23:03:45.591Z"
+}

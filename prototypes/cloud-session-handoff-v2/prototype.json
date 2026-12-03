@@ -1,0 +1,21 @@
+{
+  "title": "Continuity - Cloud and Mobile",
+  "description": "in the qr code modal, it should talk about opening in vscode.dev and not have the tip about downloading the app",
+  "status": "draft",
+  "tags": [
+    "agents",
+    "sessions",
+    "cloud",
+    "mobile"
+  ],
+  "system": "vscode",
+  "group": "vscode",
+  "variantOf": "cloud-session-handoff",
+  "entry": "index.html",
+  "createdBy": {
+    "kind": "human"
+  },
+  "sourceRefs": [],
+  "createdAt": "2026-12-01T22:44:46.185Z",
+  "updatedAt": "2026-12-01T22:44:46.185Z"
+}

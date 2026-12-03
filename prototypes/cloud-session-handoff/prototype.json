@@ -1,0 +1,17 @@
+{
+  "title": "Continuity - Cloud and Mobile",
+  "description": "Agents window cloud-session handoff: a ready header that scrolls with the conversation, Continue on menus in the sessions sidebar and top-right toolbar, and a scannable mobile QR dialog. Includes a new cloud-session flow. Demo links open GitHub Copilot, not a live session.",
+  "status": "draft",
+  "tags": [
+    "agents",
+    "sessions",
+    "cloud",
+    "mobile"
+  ],
+  "system": "vscode",
+  "group": "vscode",
+  "entry": "index.html",
+  "sourceRefs": [],
+  "createdAt": "2026-12-01T22:07:18.316Z",
+  "updatedAt": "2026-12-01T22:07:18.316Z"
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Adaptive Composer Setup",
+  "description": "Standalone adaptive composer flow using captured VS Code components: enter one prompt, review task-specific recommended option fields, adjust them, and send.",
+  "status": "draft",
+  "tags": [
+    "vscode",
+    "agents",
+    "composer",
+    "ai-settings",
+    "design-system"
+  ],
+  "system": "vscode",
+  "group": "composer-flow-ai",
+  "entry": "index.html",
+  "sourceRefs": [],
+  "createdAt": "2026-10-28T22:16:26.760Z",
+  "updatedAt": "2026-10-28T22:57:27.655Z"
+}
